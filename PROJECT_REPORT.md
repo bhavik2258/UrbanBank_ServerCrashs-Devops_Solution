@@ -10,15 +10,15 @@
 - **Kubernetes manifests:** [k8s](k8s)
 - **Grafana provisioning:** [grafana](grafana)
 - **Prometheus config:** [prometheus/prometheus.yml](prometheus/prometheus.yml)
-- **CI / Jenkinsfile:** [Jenkinsfile](Jenkinsfile)
-- **Docker Compose:** [docker-compose.yml](docker-compose.yml) and [docker-compose.jenkins.yml](docker-compose.jenkins.yml)
+- **CI / GitHub Actions:** [.github/workflows/ci.yml](.github/workflows/ci.yml)
+- **Docker Compose:** [docker-compose.yml](docker-compose.yml)
 
 **Architecture & Components**
 - **Backend:** Python FastAPI app. Key files: [Backend/main.py](Backend/main.py), [Backend/routers](Backend/routers).
 - **Frontend:** React + Vite TypeScript app. Key files: [Frontend/src/main.tsx](Frontend/src/main.tsx), [Frontend/package.json](Frontend/package.json).
 - **Data & Metrics:** Postgres manifests in [k8s/postgres-deployment.yaml](k8s/postgres-deployment.yaml). Metrics exported via [Backend/prometheus_metrics.py](Backend/prometheus_metrics.py).
 - **Observability:** Prometheus config in [prometheus/prometheus.yml](prometheus/prometheus.yml); Grafana dashboards in [grafana/](grafana).
-- **CI/CD:** Jenkins-driven pipeline in [Jenkinsfile](Jenkinsfile) and Jenkins init scripts in [jenkins/init.groovy.d/01-security.groovy](jenkins/init.groovy.d/01-security.groovy).
+- **CI/CD:** GitHub Actions workflow in [.github/workflows/ci.yml](.github/workflows/ci.yml).
 - **Architecture diagram:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — source: [docs/architecture.mmd](docs/architecture.mmd). To render PNG locally run `scripts/render_diagrams.sh`.
 
 **How to Run (developer & full)**
@@ -51,7 +51,7 @@ kubectl apply -k k8s/
 - Backend: unit/integration tests should be added; current repo contains API routers under [Backend/routers](Backend/routers).
 
 **CI/CD & Release Flow**
-- Pipeline defined in [Jenkinsfile](Jenkinsfile) — builds images, runs tests, and deploys to target environment using `k8s` manifests or `docker-compose.jenkins.yml` for CI runners.
+- Pipeline defined in [.github/workflows/ci.yml](.github/workflows/ci.yml) — verifies the backend, tests and builds the frontend, and uploads CI artifacts.
 - Dockerfiles: [Backend/Dockerfile](Backend/Dockerfile) and [Frontend/Dockerfile](Frontend/Dockerfile).
 
 **Monitoring & Alerting**
@@ -61,7 +61,7 @@ kubectl apply -k k8s/
 
 **Security & Secrets**
 - Kubernetes secrets: [k8s/secret.yaml](k8s/secret.yaml)
-- Jenkins security bootstrap: [jenkins/init.groovy.d/01-security.groovy](jenkins/init.groovy.d/01-security.groovy)
+- GitHub Actions uses repository-level workflow permissions and CI-only environment values.
 
 **Known Issues & Recommendations**
 - Add backend integration tests and CI test steps if missing.
@@ -70,7 +70,7 @@ kubectl apply -k k8s/
 - Avoid frontend N+1 API fanout — prefer server-side aggregated endpoints for lists (see repo memory note on performance).
 
 **Next Steps / Roadmap**
-- Implement automated backend tests and enable them in the Jenkins pipeline.
+- Implement automated backend tests and enable them in the GitHub Actions workflow.
 - Harden k8s manifests (resource requests, liveness/readiness probes, network policies).
 - Add infrastructure as code provenance for Grafana alerts (remove API-created rules before switching to file provisioning).
 - Add onboarding README for new developers with quick-start troubleshooting.

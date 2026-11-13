@@ -12,7 +12,7 @@ This file captures what is currently implemented in the UrbanBank codebase acros
 - Backend: FastAPI + SQLAlchemy (async) + PostgreSQL.
 - Observability: Prometheus + Grafana + Prometheus exporter for PostgreSQL.
 - Deploy targets: Docker Compose (local stack) and Kubernetes (Minikube-oriented manifests).
-- Automation: Jenkins pipeline.
+- Automation: GitHub Actions workflow.
 
 ## 3. Application implementation (Backend)
 
@@ -220,8 +220,8 @@ Implemented with kustomize:
 - HorizontalPodAutoscaler for backend (CPU+memory based).
 - Ingress resources for frontend and /api routing with rewrite.
 
-### 5.5 CI/CD pipeline (Jenkins)
-Implemented Jenkinsfile stages:
+### 5.5 CI/CD pipeline (GitHub Actions)
+Implemented workflow stages:
 - Checkout
 - Install Dependencies
 - Lint Code (ruff + frontend lint)
@@ -240,7 +240,7 @@ Post actions implemented:
 - Workspace cleanup
 
 Also present:
-- Dedicated Jenkins + DinD docker compose setup for local Jenkins environment.
+- GitHub Actions workflow runs on GitHub-hosted Ubuntu runners.
 
 Implemented playbooks:
 - setup_infrastructure.yml
@@ -300,7 +300,7 @@ Implemented:
 - Frontend linting and test scripts in package.json.
 - Example Vitest test scaffold.
 - Playwright config/fixture scaffold for E2E extension.
-- Backend test command integrated in Jenkins pipeline.
+- Frontend test command integrated in the GitHub Actions workflow.
 
 Current status note:
 - Frontend automated tests are scaffolded but minimal.
@@ -333,8 +333,7 @@ Current status note:
   - Frontend/src/components/SettingsDialog.tsx
 - DevOps and infra:
   - docker-compose.yml
-  - docker-compose.jenkins.yml
-  - Jenkinsfile
+  - .github/workflows/ci.yml
   - start-dev.sh
   - k8s/*.yaml
   - prometheus/prometheus.yml

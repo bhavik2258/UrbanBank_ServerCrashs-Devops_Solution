@@ -125,19 +125,19 @@ Relevant files:
 
 The repo includes CI/CD and automation assets for building, testing, deploying, and rolling back the application:
 
-- Jenkins pipeline with lint, test, build, deploy, health-check, and metrics-verification stages.
+- GitHub Actions workflow with backend verification, frontend test, build, lint, and artifact stages.
 - Docker image build and tag flow.
 - Kubernetes deployment and rollout validation.
 
 Relevant files:
 
-- [Jenkinsfile](Jenkinsfile)
+- [.github/workflows/ci.yml](.github/workflows/ci.yml)
 
 ## 2. DevOps Concepts Explained Using This Project
 
 ### 2.1 DevOps in plain terms
 
-DevOps is the practice of connecting software development and operations so that software can be built, tested, deployed, observed, and recovered in a repeatable way. In this repository, DevOps is implemented through Docker, Kubernetes, Jenkins, Prometheus, and Grafana.
+DevOps is the practice of connecting software development and operations so that software can be built, tested, deployed, observed, and recovered in a repeatable way. In this repository, DevOps is implemented through Docker, Kubernetes, GitHub Actions, Prometheus, and Grafana.
 
 The main goal is to reduce the gap between code and production-like operations:
 
@@ -240,13 +240,13 @@ Why it matters:
 
 Continuous Integration means code changes are automatically validated after they are committed.
 
-How it appears here in [Jenkinsfile](Jenkinsfile):
+How it appears here in [.github/workflows/ci.yml](.github/workflows/ci.yml):
 
 - Backend dependencies are installed.
 - Frontend dependencies are installed.
-- Backend linting runs with Ruff.
+- Backend Python files are compiled and the FastAPI application is imported.
 - Frontend linting runs with ESLint.
-- Tests run for both layers.
+- Frontend tests run with Vitest.
 
 Why it matters:
 
@@ -260,16 +260,15 @@ Continuous Delivery means the application can be packaged and prepared for relea
 
 How it appears here:
 
-- Jenkins builds Docker images.
-- Jenkins tags the images.
-- Jenkins loads images into Minikube.
-- Jenkins applies Kubernetes manifests.
-- Jenkins waits for rollout completion.
-- Jenkins verifies backend and frontend health.
+- GitHub Actions can build Docker images in a future CD extension.
+- GitHub Actions can tag images with the commit SHA.
+- GitHub Actions can apply Kubernetes manifests in a future CD extension.
+- GitHub Actions can wait for rollout completion.
+- GitHub Actions can verify backend and frontend health.
 
 Relevant file:
 
-- [Jenkinsfile](Jenkinsfile)
+- [.github/workflows/ci.yml](.github/workflows/ci.yml)
 
 Why it matters:
 
@@ -285,7 +284,7 @@ How it appears here:
 
 - PostgreSQL has a container healthcheck.
 - The backend exposes a `/health` endpoint.
-- Jenkins waits for backend and frontend endpoints.
+- The workflow can verify backend and frontend endpoints in a future CD extension.
 - Docker Compose uses `depends_on` with health conditions.
 
 Why it matters:
@@ -413,7 +412,7 @@ Rollback is the ability to return to a previous working state after a bad deploy
 
 How it appears here:
 
-- The Jenkins pipeline verifies rollouts and health after deployment.
+- A future GitHub Actions CD workflow can verify rollouts and health after deployment.
 - The deployment files are versioned, so changes can be reverted in Git.
 
 Why it matters:
@@ -492,11 +491,11 @@ Used to describe runtime deployment in a cluster.
 
 - [k8s/](k8s)
 
-### 3.4 Jenkins pipeline
+### 3.4 GitHub Actions pipeline
 
 Used to automate build, test, deploy, and verify steps.
 
-- [Jenkinsfile](Jenkinsfile)
+- [.github/workflows/ci.yml](.github/workflows/ci.yml)
 
 
 Used to automate infrastructure setup, app deployment, monitoring setup, rollback, and teardown.
